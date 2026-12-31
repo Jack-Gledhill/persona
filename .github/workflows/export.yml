@@ -6,7 +6,6 @@ on:
   push:
     paths:
       - "source/*"
-      - "exports/*"
       - ".github/workflows/export.yml"
       - ".github/scripts/export.sh"
   workflow_dispatch:
@@ -79,8 +78,8 @@ jobs:
 
       - name: Configure Git Credentials
         run: |
-          git config user.name "${{ vars.BOT_USERNAME }}"
-          git config user.email "${{ vars.BOT_EMAIL }}"
+          git config --global user.name "${{ vars.BOT_USERNAME }}"
+          git config --global user.email "${{ vars.BOT_EMAIL }}"
 
       - name: Download exported artifacts
         uses: actions/download-artifact@v8
@@ -94,3 +93,4 @@ jobs:
           commit_message: "chore: Export source material"
           commit_user_name: ${{ vars.BOT_USERNAME }}
           commit_user_email: ${{ vars.BOT_EMAIL }}
+          commit_author: "Robo JJ <${{ vars.BOT_EMAIL }}>"
