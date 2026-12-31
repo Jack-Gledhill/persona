@@ -18,7 +18,7 @@ convert_jpeg() {
       -filter_complex "[1:v]${scale_filter}[fg];[0:v][fg]overlay=shortest=1:format=auto" \
       -frames:v 1 \
       -q:v $jpeg_quality \
-      "${output_path%.jpeg}.jpg"
+      "${output_path%.*}.jpg"
 }
 
 convert_other() {

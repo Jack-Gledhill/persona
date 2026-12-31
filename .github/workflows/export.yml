@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - "source/*"
+      - "exports/*"
       - ".github/workflows/export.yml"
       - ".github/scripts/export.sh"
   workflow_dispatch:
