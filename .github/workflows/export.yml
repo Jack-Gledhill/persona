@@ -90,7 +90,7 @@ jobs:
       - name: Push changes back to repository
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
-          commit_message: "chore: Export source material"
+          commit_message: "chore: Resize and export sources"
           commit_user_name: ${{ vars.BOT_USERNAME }}
           commit_user_email: ${{ vars.BOT_EMAIL }}
           commit_author: "Robo JJ <${{ vars.BOT_EMAIL }}>"
