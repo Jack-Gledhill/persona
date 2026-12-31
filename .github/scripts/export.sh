@@ -35,7 +35,7 @@ convert_other() {
 mkdir -p "${EXPORTS_DIRECTORY}/"
 for file in "${SOURCE_DIRECTORY%/}"/*.png; do
     output_path="${EXPORTS_DIRECTORY%/}/$(basename "${file%.*}")-${SIZE@L}.${FORMAT@L}"
-    echo "Exporting ${file} to $output_path as ${FORMAT@L} with size ${SIZE@L}"
+    echo "Exporting $file to $output_path as ${FORMAT@L} with size ${SIZE@L}"
 
     case "${FORMAT@L}" in
         jpg|jpeg)
@@ -45,4 +45,6 @@ for file in "${SOURCE_DIRECTORY%/}"/*.png; do
             convert_other "$file" "$output_path"
             ;;
     esac
+
+    echo "Finished exporting $file to $output_path"
 done
