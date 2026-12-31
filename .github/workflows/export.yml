@@ -55,7 +55,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.format }}-${{ matrix.size }}
-          path: ${{ github.workspace }}/${{ vars.EXPORTS_DIRECTORY }}
+          path: ${{ vars.EXPORTS_DIRECTORY }}
           if-no-files-found: error
 
   push:
@@ -70,7 +70,7 @@ jobs:
       - name: Download exported artifacts
         uses: actions/download-artifact@v8
         with:
-          path: ${{ github.workspace }}/${{ vars.EXPORTS_DIRECTORY }}
+          path: ${{ vars.EXPORTS_DIRECTORY }}
           merge-multiple: true
 
       - name: Push changes back to repository
