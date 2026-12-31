@@ -32,8 +32,9 @@ convert_other() {
       "$output_path"
 }
 
-for file in *.png; do
+for file in "${SOURCE_DIRECTORY%/}"/*.png; do
     output_path="${EXPORTS_DIRECTORY%/}/${file%.*}-${SIZE@L}.${FORMAT@L}"
+    echo "Exporting ${SOURCE_DIRECTORY%/}/${file} to $output_path as ${FORMAT@L} with size ${SIZE@L}"
 
     case "${FORMAT@L}" in
         jpg|jpeg)
