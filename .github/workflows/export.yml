@@ -54,8 +54,8 @@ jobs:
       - name: Upload converted images to workflow artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: exports-${{ matrix.size }}-${{ matrix.format }}
-          path: ${{ vars.EXPORTS_DIRECTORY }}/
+          name: ${{ matrix.format }}-${{ matrix.size }}
+          path: ${{ github.workspace }}/${{ vars.EXPORTS_DIRECTORY }}
           if-no-files-found: error
 
   push:
