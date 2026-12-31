@@ -1,5 +1,5 @@
 <div align="center">
-<img src="exports/wave-128x128.png" style="border-radius: 100%;" alt="JJ's persona waving" width="128" height="128" />
+<img src="exports/wave-128x128.png" alt="JJ's persona waving" width="128" height="128" />
 
 # JJ's Persona
 
