@@ -16,6 +16,10 @@ jobs:
       contents: read
       packages: write
     steps:
+      - name: Store repository as lowercase
+        run: |
+          echo "REPOSITORY=${GITHUB_REPOSITORY_OWNER@L}" >> "${GITHUB_ENV}"
+
       - name: Checkout
         uses: actions/checkout@v7
 
@@ -34,5 +38,5 @@ jobs:
           push: true
           platforms: linux/amd64
           tags: |
-            ghcr.io/${{ github.repository_owner }}/ffmpeg-runner:latest
-            ghcr.io/${{ github.repository_owner }}/ffmpeg-runner:${{ github.sha }}
+            ghcr.io/${{ env.REPOSITORY }}/ffmpeg-runner:latest
+            ghcr.io/${{ env.REPOSITORY }}/ffmpeg-runner:${{ github.sha }}
