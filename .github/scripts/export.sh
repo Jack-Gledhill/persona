@@ -38,10 +38,10 @@ for file in "${SOURCE_DIRECTORY%/}"/*.png; do
 
     case "${FORMAT@L}" in
         jpg|jpeg)
-            convert_jpeg "${SOURCE_DIRECTORY%/}/$file" "$output_path"
+            convert_jpeg "$file" "$output_path"
             ;;
         *)
-            convert_other "${SOURCE_DIRECTORY%/}/$file" "$output_path"
+            convert_other "$file" "$output_path"
             ;;
     esac
 done
