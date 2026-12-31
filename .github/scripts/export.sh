@@ -32,6 +32,7 @@ convert_other() {
       "$output_path"
 }
 
+mkdir -p "${EXPORTS_DIRECTORY}/"
 for file in "${SOURCE_DIRECTORY%/}"/*.png; do
     output_path="${EXPORTS_DIRECTORY%/}/$(basename "${file%.*}")-${SIZE@L}.${FORMAT@L}"
     echo "Exporting ${file} to $output_path as ${FORMAT@L} with size ${SIZE@L}"
