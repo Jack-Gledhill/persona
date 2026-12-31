@@ -1,0 +1,81 @@
+---
+name: Export source images
+
+# yamllint disable-line rule:truthy
+on:
+  push:
+    paths:
+      - "source/*"
+      - ".github/workflows/export.yml"
+      - ".github/scripts/export.sh"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        format:
+          - png
+          - jpg
+          - webp
+        size:
+          - 16x16
+          - 32x32
+          - 64x64
+          - 128x128
+          - 256x256
+          - 512x512
+          - 1024x1024
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Export and resize source images
+        working-directory: ${{ github.workspace }}
+        env:
+          SOURCE_DIRECTORY: ${{ vars.SOURCE_DIRECTORY }}
+          EXPORTS_DIRECTORY: ${{ vars.EXPORTS_DIRECTORY }}
+          FORMAT: ${{ matrix.format }}
+          SIZE: ${{ matrix.size }}
+        run: .github/scripts/export.sh
+
+      - name: Upload converted images to workflow artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: exports-${{ matrix.size }}-${{ matrix.format }}
+          path: ${{ vars.EXPORTS_DIRECTORY }}/
+          if-no-files-found: error
+
+  push:
+    runs-on: ubuntu-latest
+    needs: export
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Download exported artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: ${{ github.workspace }}/${{ vars.EXPORTS_DIRECTORY }}
+          merge-multiple: true
+
+      - name: Push changes back to repository
+        uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: "chore: Export source material"
+          commit_user_name: ${{ vars.BOT_USERNAME }}
+          commit_user_email: ${{ vars.BOT_EMAIL }}
