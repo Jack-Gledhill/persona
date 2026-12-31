@@ -12,12 +12,16 @@ on:
 
 permissions:
   contents: read
+  packages: read
 
 jobs:
   export:
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/jack-gledhill/ffmpeg-runner:latest
+      credentials:
+        username: ${{ github.repository_owner }}
+        password: ${{ secrets.GITHUB_TOKEN }}
     strategy:
       fail-fast: false
       matrix:
