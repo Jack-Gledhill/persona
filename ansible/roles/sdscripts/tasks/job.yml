@@ -74,4 +74,4 @@
     - name: Download trained LoRA checkpoint
       ansible.builtin.fetch:
         src: "{{ [sdscripts_output_dir, sdscripts_job_name + '.safetensors'] | path_join }}"
-        dest: "../loras/{{ sdscripts_job_name }}.safetensors"
+        dest: "loras/{{ sdscripts_job_name }}.safetensors"

@@ -55,4 +55,4 @@
     - name: Download trained LoRA checkpoint
       ansible.builtin.fetch:
         src: "{{ [aitoolkit_output_dir, aitoolkit_job_name + '.safetensors'] | path_join }}"
-        dest: "../loras/{{ aitoolkit_job_name }}.safetensors"
+        dest: "loras/{{ aitoolkit_job_name }}.safetensors"

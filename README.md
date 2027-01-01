@@ -16,7 +16,6 @@ Jack-Gledhill/persona
 ├── .github/          # Automated workflows running in this repository, and the tools they use
 ├── ansible/          # Ansible Playbooks for training LoRAs for different models
 ├── exports/          # Stores exports of the source files in various image formats and resolutions
-├── loras/            # Pre-trained LoRA models
 └── source/           # Full-resolution source files with captions for training LoRAs
 ```
 
@@ -24,7 +23,7 @@ Jack-Gledhill/persona
 
 ## License
 
-The source files, exports and LoRA models are licensed under the [CC BY-NC-ND 4.0 International 
+The source files, exports and LoRA models are licensed under the [CC BY-NC-ND 4.0 International
 License](https://creativecommons.org/licenses/by-nc-nd/4.0/) and should not be reproduced without proper attribution or for commercial purposes.
 
 All other material in this repository is released under the [GNU General Public License v3.0](https://choosealicense.com/licenses/gpl-3.0/) unless otherwise specified. For full terms of the license, please see [LICENSE](LICENSE).
