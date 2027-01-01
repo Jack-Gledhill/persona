@@ -1,0 +1,4 @@
+---
+- name: Check NVIDIA GPU availability
+  ansible.builtin.command: nvidia-smi
+  changed_when: false

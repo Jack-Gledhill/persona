@@ -1,0 +1,14 @@
+---
+- name: Download trained checkpoints
+  block:
+    - name: Find safetensor files
+      ansible.builtin.find:
+        paths: "{{ output_dir }}"
+        patterns: "*.safetensors"
+      register: safetensors
+
+    - name: Download safetensor files
+      ansible.builtin.fetch:
+        src: "{{ item.path }}"
+        dest: "loras/{{ item.path | basename }}"
+      loop: "{{ safetensors.files }}"

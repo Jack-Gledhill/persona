@@ -33,18 +33,6 @@
           - deepspeed
           - six
 
-    - name: Ensure required directories exist
-      ansible.builtin.file:
-        path: "{{ item }}"
-        mode: "u=rwx,g=rx,o=rx"
-        state: directory
-      loop:
-        - "{{ sdscripts_accelerate_config_dir }}"
-        - "{{ sdscripts_models_dir }}"
-        - "{{ sdscripts_dataset_dir }}"
-        - "{{ sdscripts_output_dir }}"
-        - "{{ sdscripts_log_dir }}"
-
     - name: Clone sd-scripts repository
       ansible.builtin.git:
         repo: "{{ sdscripts_repo_url }}"
@@ -55,6 +43,18 @@
     - name: Install sd-scripts requirements
       ansible.builtin.pip:
         requirements: "{{ [sdscripts_workspace_dir, 'requirements.txt'] | path_join }}"
+
+    - name: Create required directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        mode: "u=rwx,g=rx,o=rx"
+        state: directory
+      loop:
+        - "{{ sdscripts_accelerate_config_dir }}"
+        - "{{ sdscripts_models_dir }}"
+        - "{{ sdscripts_dataset_dir }}"
+        - "{{ sdscripts_output_dir }}"
+        - "{{ sdscripts_log_dir }}"
 
     - name: Upload global Accelerate config
       ansible.builtin.copy:

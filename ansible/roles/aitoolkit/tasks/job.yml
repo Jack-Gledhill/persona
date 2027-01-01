@@ -1,47 +1,12 @@
 ---
-- name: Configure training job
+- name: Configure and run training job
   block:
-    - name: Ensure config directory exists
-      ansible.builtin.file:
-        path: "{{ item }}"
-        mode: "u=rwx,g=rx,o=rx"
-        state: directory
-      loop:
-        - "{{ aitoolkit_config_dir }}"
-        - "{{ aitoolkit_dataset_dir }}"
-        - "{{ aitoolkit_output_dir }}"
-
     - name: Generate job configuration
       ansible.builtin.template:
         src: templates/config.yml.j2
         dest: "{{ aitoolkit_config_path }}"
         mode: "u=rw,g=r,o=r"
 
-- name: Upload training dataset
-  block:
-    - name: Find caption files
-      ansible.builtin.find:
-        paths: ../source
-        patterns: "*.txt"
-      delegate_to: localhost
-      register: caption_files
-
-    - name: Upload caption files
-      ansible.builtin.copy:
-        src: "{{ item.path }}"
-        dest: "{{ [aitoolkit_dataset_dir, item.path | basename] | path_join }}"
-        mode: "u=rw,g=r,o=r"
-      loop: "{{ caption_files.files }}"
-
-    - name: Upload image files
-      ansible.builtin.copy:
-        src: "{{ [item.path | dirname, ((item.path | basename) | splitext) + '.png'] | path_join }}"
-        dest: "{{ [aitoolkit_dataset_dir, item.path | basename] | path_join }}"
-        mode: "u=rw,g=r,o=r"
-      loop: "{{ caption_files.files }}"
-
-- name: Run training job and save output
-  block:
     - name: Run training job
       ansible.builtin.script:
         executable: python3
@@ -51,8 +16,3 @@
         PYTORCH_CUDA_ALLOC_CONF: "expandable_segments:True"
       async: "{{ aitoolkit_training_timeout | int }}"
       poll: "{{ aitoolkit_training_poll | int }}"
-
-    - name: Download trained LoRA checkpoint
-      ansible.builtin.fetch:
-        src: "{{ [aitoolkit_output_dir, aitoolkit_job_name + '.safetensors'] | path_join }}"
-        dest: "loras/{{ aitoolkit_job_name }}.safetensors"

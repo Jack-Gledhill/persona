@@ -14,14 +14,22 @@
     aitoolkit_job_resolution: 1024
 
   tasks:
-    - name: Check NVIDIA GPU availability
-      ansible.builtin.command: nvidia-smi
-      changed_when: false
+    - import_tasks: tasks/check_hardware.yml
 
     - ansible.builtin.import_role:
         name: aitoolkit
         tasks_from: install
 
+    - include_tasks:
+        file: tasks/upload_dataset.yml
+      vars:
+        dataset_dir: /workspace/ai-toolkit/jj_persona
+
     - ansible.builtin.import_role:
         name: aitoolkit
         tasks_from: job
+
+    - include_tasks:
+        file: tasks/fetch_output.yml
+      vars:
+        output_dir: /workspace/ai-toolkit/output

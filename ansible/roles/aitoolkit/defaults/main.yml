@@ -1,7 +1,7 @@
 ---
 aitoolkit_workspace_dir: /workspace/ai-toolkit
 aitoolkit_config_dir: /workspace/ai-toolkit/config
-aitoolkit_dataset_dir: /workspace/ai-toolkit/datasets
+aitoolkit_dataset_dir: /workspace/ai-toolkit/jj_persona
 aitoolkit_output_dir: /workspace/ai-toolkit/output
 
 aitoolkit_job_name: jj_persona

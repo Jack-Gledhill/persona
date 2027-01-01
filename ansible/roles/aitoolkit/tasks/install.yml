@@ -41,3 +41,13 @@
     - name: Install AI Toolkit requirements
       ansible.builtin.pip:
         requirements: "{{ [aitoolkit_workspace_dir, 'requirements.txt'] | path_join }}"
+
+    - name: Create required directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        mode: "u=rwx,g=rx,o=rx"
+        state: directory
+      loop:
+        - "{{ aitoolkit_config_dir }}"
+        - "{{ aitoolkit_dataset_dir }}"
+        - "{{ aitoolkit_output_dir }}"

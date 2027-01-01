@@ -1,27 +1,4 @@
 ---
-- name: Upload training dataset
-  block:
-    - name: Find caption files
-      ansible.builtin.find:
-        paths: ../source
-        patterns: "*.txt"
-      delegate_to: localhost
-      register: caption_files
-
-    - name: Upload caption files
-      ansible.builtin.copy:
-        src: "{{ item.path }}"
-        dest: "{{ [sdscripts_dataset_dir, item.path | basename] | path_join }}"
-        mode: "u=rw,g=r,o=r"
-      loop: "{{ caption_files.files }}"
-
-    - name: Upload image files
-      ansible.builtin.copy:
-        src: "{{ [item.path | dirname, (item.path | basename) | splitext] | path_join }}.png"
-        dest: "{{ [sdscripts_dataset_dir, item.path | basename] | path_join }}"
-        mode: "u=rw,g=r,o=r"
-      loop: "{{ caption_files.files }}"
-
 - name: Configure training job
   block:
     - name: Download SDXL model
@@ -32,7 +9,7 @@
 
     - name: Run LoRA training job
       ansible.builtin.script:
-        chdir: "{{ remote_sd_scripts_dir }}"
+        chdir: "{{ sdscripts_workspace_dir }}"
         executable: python3
         argv:
           - -m
@@ -70,8 +47,3 @@
         PYTORCH_CUDA_ALLOC_CONF: "expandable_segments:True"
       async: "{{ sdscripts_training_timeout | int }}"
       poll: "{{ sdscripts_training_poll | int }}"
-
-    - name: Download trained LoRA checkpoint
-      ansible.builtin.fetch:
-        src: "{{ [sdscripts_output_dir, sdscripts_job_name + '.safetensors'] | path_join }}"
-        dest: "loras/{{ sdscripts_job_name }}.safetensors"
