@@ -1,23 +1,16 @@
 ---
 - name: Upload training dataset
   block:
-    - name: Find caption files
-      ansible.builtin.find:
-        paths: ../source
-        patterns: "*.txt"
-      delegate_to: localhost
-      register: captions
-
-    - name: Upload caption files
-      ansible.builtin.copy:
-        src: "{{ item.path }}"
-        dest: "{{ [dataset_dir, item.path | basename] | path_join }}"
+    - name: Download image files from repository
+      ansible.builtin.get_url:
+        url: "https://raw.githubusercontent.com/{{ dataset_github_repository }}/refs/heads/main/{{ dataset_github_source_dir }}/{{ item.image }}.png"
+        dest: "{{ [dataset_destination_dir, item.image] | path_join }}.png"
         mode: "u=rw,g=r,o=r"
-      loop: "{{ captions.files }}"
+      loop: "{{ dataset }}"
 
-    - name: Upload image files
+    - name: Create caption files
       ansible.builtin.copy:
-        src: "{{ [item.path | dirname, ((item.path | basename) | splitext) + '.png'] | path_join }}"
-        dest: "{{ [dataset_dir, item.path | basename] | path_join }}"
+        content: "{{ item.captions }}"
+        dest: "{{ [dataset_destination_dir, item.image] | path_join }}.txt"
         mode: "u=rw,g=r,o=r"
-      loop: "{{ captions.files }}"
+      loop: "{{ dataset }}"

@@ -1,13 +1,11 @@
 ---
 profile: production
 use_default_rules: true
-write_list:
-  - all
 
 kinds:
   - playbook: "playbooks/*.{yml,yaml}"
   - tasks: "tasks/*.{yml,yaml}"
-  - vars: "roles/**/vars/*.{yml,yaml}"
+  - vars: "vars/*.{yml,yaml}"
   - meta: "roles/**/meta/main.{yml,yaml}"
 
 enable_list:
@@ -21,3 +19,4 @@ skip_list:
   - var-naming[no-role-prefix]
   - no-changed-when
   - package-latest
+  - yaml[line-length]

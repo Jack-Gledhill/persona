@@ -12,7 +12,7 @@ config:
         linear: {{ aitoolkit_job_network_rank | int }}
         linear_alpha: {{ aitoolkit_job_network_alpha | int }}
       save:
-        dtype: float16
+        dtype: bf16
         save_every: {{ aitoolkit_job_save_every | int }}
         max_step_saves_to_keep: 4
         push_to_hub: false
@@ -33,14 +33,14 @@ config:
         noise_scheduler: flowmatch
         optimizer: adamw8bit
         lr: {{ aitoolkit_job_learning_rate | float }}
+        lr_scheduler: constant
         dtype: bf16
+        ema_config:
+          use_ema: true
+          ema_decay: 0.99
       model:
-        name_or_path: "{{ aitoolkit_job_model }}"
-        arch: "{{ aitoolkit_job_arch }}"
-        quantize: true
-        qtype: convrot8
-        quantize_te: true
-        qtype_te: convrot8
+        name_or_path: "{{ aitoolkit_model }}"
+        is_flux: false
+        quantize: false
+        quantize_te: false
         low_vram: false
-        model_kwargs:
-          rgba: false

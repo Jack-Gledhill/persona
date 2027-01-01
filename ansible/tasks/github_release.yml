@@ -1,0 +1,39 @@
+---
+- name: Generate a GitHub release
+  block:
+    - ansible.builtin.set_fact:
+        dataset_rows: >-
+          {%- set out = [] -%}
+          {%- for item in dataset -%}
+            {%- set image_url = 'https://raw.githubusercontent.com/' ~ dataset_github_repository ~ '/refs/heads/main/' ~ dataset_github_source_dir ~ '/' ~ item.image ~ '.png' -%}
+            {%- set _ = out.append('<img src="' ~ image_url ~ '" width="64" height="64" /> | [' ~ item.image ~ '.png](' ~ image_url ~ ') | `' ~ item.captions ~ '`') -%}
+          {%- endfor -%}
+          {{ out }}
+      run_once: true
+
+    - name: Create markdown file with release description
+      ansible.builtin.copy:
+        path: "loras/{{ job_name }}.md"
+        content: |
+          **File name:** `{{ job_name }}.safetensors`
+          **Trigger word:** `{{ trigger_word }}`
+          **Model name:** [`{{ model_name }}`]({{ model_url }})
+
+          ## Training Configuration
+
+          | Parameter       | Value               |
+          |-----------------|---------------------|
+          | `train_steps`   | {{ train_steps }}   |
+          | `resolution`    | {{ resolution }}    |
+          | `network_rank`  | {{ network_rank }}  |
+          | `network_alpha` | {{ network_alpha }} |
+          | `learning_rate` | {{ learning_rate }} |
+
+          ## Training Dataset
+
+          | Image | Filename | Captions     |
+          |-------|----------|--------------|
+          | {{ dataset_rows | join('\n') }} |
+        mode: "u=rw,g=,o="
+      delegate_to: localhost
+      run_once: true

@@ -1,0 +1,5 @@
+---
+model_url: https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_bf16.safetensors
+model_name: qwen_image_2.1_bf16.safetensors
+
+aitoolkit_model: Comfy-Org/Qwen-Image-2.1

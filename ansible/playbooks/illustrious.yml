@@ -1,36 +1,48 @@
 ---
 - name: Train LoRA for Illustrious XL 2.0
   hosts: all
+  vars_files:
+    - vars/dataset.yml
+    - vars/illustrious-xl-2.0.yml
   vars:
-    sdscripts_model_url: https://huggingface.co/OnomaAIResearch/Illustrious-XL-v2.0/resolve/main/Illustrious-XL-v2.0.safetensors
-    sdscripts_model_filename: Illustrious-XL-v2.0.safetensors
-
-    sdscripts_job_name: jj_persona_v6
-    sdscripts_job_network_rank: 32
-    sdscripts_job_network_alpha: 16
-    sdscripts_job_train_steps: 12
-    sdscripts_job_save_every: 2
-    sdscripts_job_learning_rate: 1.0e-4
-    sdscripts_job_text_encoder_lr: 5.0e-5
-    sdscripts_job_resolution: 1024
+    job_name: jj_persona_v6
+    trigger_word: jj_persona
+    network_rank: 32
+    network_alpha: 16
+    train_steps: 12
+    save_every: 2
+    learning_rate: 1.0e-4
+    resolution: 1024
 
   tasks:
-    - import_tasks: tasks/check_hardware.yml
+    - ansible.builtin.import_tasks: ../tasks/check_hardware.yml
 
     - ansible.builtin.import_role:
         name: sdscripts
         tasks_from: install
 
-    - include_tasks:
-        file: tasks/upload_dataset.yml
+    - ansible.builtin.include_tasks:
+        file: ../tasks/upload_dataset.yml
       vars:
-        dataset_dir: /workspace/sd-scripts/5_jj_persona
+        dataset_destination_dir: /workspace/sd-scripts/5_jj_persona
 
     - ansible.builtin.import_role:
         name: sdscripts
         tasks_from: job
+      vars:
+        sdscripts_job_name: "{{ job_name }}"
+        sdscripts_job_network_rank: "{{ network_rank | int }}"
+        sdscripts_job_network_alpha: "{{ network_alpha | int }}"
+        sdscripts_job_train_steps: "{{ train_steps | int }}"
+        sdscripts_job_save_every: "{{ save_every | int }}"
+        sdscripts_job_learning_rate: "{{ learning_rate | float }}"
+        sdscripts_job_resolution: "{{ resolution | int }}"
+        sdscripts_model_url: "{{ model_url }}"
+        sdscripts_model_filename: "{{ model_name }}"
 
-    - include_tasks:
-        file: tasks/fetch_output.yml
+    - ansible.builtin.include_tasks:
+        file: ../tasks/fetch_output.yml
       vars:
         output_dir: /workspace/sd-scripts/output
+
+    - ansible.builtin.import_tasks: ../tasks/github_release.yml

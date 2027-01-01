@@ -6,8 +6,7 @@ aitoolkit_output_dir: /workspace/ai-toolkit/output
 
 aitoolkit_job_name: jj_persona
 aitoolkit_job_trigger_word: jj_persona
-aitoolkit_job_model: Comfy-Org/Qwen-Image-2.1
-aitoolkit_job_arch: qwen_image_2
+aitoolkit_job_model: ""
 aitoolkit_job_network_rank: 32
 aitoolkit_job_network_alpha: 32
 aitoolkit_job_train_steps: 2000

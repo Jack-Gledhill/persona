@@ -1,0 +1,77 @@
+---
+dataset_github_repository: Jack-Gledhill/persona
+dataset_github_source_dir: source
+
+# Captions should always start with the trigger word
+dataset:
+  - image: anger
+    captions: |
+      jj_persona, angry, red eyes, anger vein, clenched teeth, raised fist, red face tint, facing right, dark grey jacket, grey shirt
+
+  - image: annoyed
+    captions: |
+      jj_persona, half closed eyes, middle finger, facing forwards, dark grey jacket, grey shirt
+
+  - image: dead
+    captions: |
+      jj_persona, x eyes, tongue out, purple face tint, arms out, facing left, head tilted, dark grey shirt
+
+  - image: drool
+    captions: |
+      jj_persona, half closed eyes, happy, drooling, facing right, dark grey jacket, grey shirt
+
+  - image: facepalm
+    captions: |
+      jj_persona, facepalm, closed eyes, hand on face, purple face tint, facing left, downwards gaze, dark grey jacket, grey shirt
+
+  - image: love
+    captions: |
+      jj_persona, smiling, holding red heart, blush, cheek hatching, shy, facing right, downwards gaze, dark grey shirt
+
+  - image: peace
+    captions: |
+      jj_persona, facing right, mouth open, happy, smile, peace sign, dark grey jacket, grey shirt
+
+  - image: peek
+    captions: |
+      jj_persona, facing forwards, shocked, neutral, holding wall, brick wall, dark grey shirt
+
+  - image: smile
+    captions: |
+      jj_persona, happy, smile, facing right, dark grey jacket, grey shirt
+
+  - image: sad
+    captions: |
+      jj_persona, closed eyes, crying, streaming tears, sad, facing right, dark grey jacket, grey shirt
+
+  - image: smirk
+    captions: |
+      jj_persona, raised eyebrow, confident, smirk, facing right, dark grey jacket, grey shirt
+
+  - image: thinking
+    captions: |
+      jj_persona, raised eyebrow, upwards gaze, question mark, facing right, tilted head, dark grey jacket, grey shirt
+
+  - image: thumbs_down
+    captions: |
+      jj_persona, facing right, neutral, thumbs down, dark grey jacket, grey shirt
+
+  - image: thumbs_up
+    captions: |
+      jj_persona, facing right, happy, smile, thumbs up, dark grey jacket, grey shirt
+
+  - image: vape
+    captions: |
+      jj_persona, facing right, holding vape, dark grey jacket, dark grey shirt, half closed eyes, furrowed eyebrows, vapour particles
+
+  - image: wave
+    captions: |
+      jj_persona, mouth open, happy, smile, hand up, dark grey jacket, grey shirt
+
+  - image: weary
+    captions: |
+      jj_persona, closed eyes, open mouth, purple face tint, overwhelmed, crocodile eyes, facing right, upwards gaze, tilted head, dark grey jacket, grey shirt
+
+  - image: wink
+    captions: |
+      jj_persona, wink, facing left, tilted head, smile, happy, confident, holding cup, holding plate, dark grey jacket, grey shirt
