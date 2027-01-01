@@ -1,0 +1,5 @@
+---
+aitoolkit_repo_url: https://github.com/ostris/ai-toolkit.git
+aitoolkit_pytorch_wheel_url: https://download.pytorch.org/whl/cu128
+
+aitoolkit_config_path: "{{ [aitoolkit_config_dir, aitoolkit_job_name + '.yml'] | path_join }}"

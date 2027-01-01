@@ -1,0 +1,19 @@
+---
+aitoolkit_workspace_dir: /workspace/ai-toolkit
+aitoolkit_config_dir: /workspace/ai-toolkit/config
+aitoolkit_dataset_dir: /workspace/ai-toolkit/datasets
+aitoolkit_output_dir: /workspace/ai-toolkit/output
+
+aitoolkit_job_name: jj_persona
+aitoolkit_job_trigger_word: jj_persona
+aitoolkit_job_model: Comfy-Org/Qwen-Image-2.1
+aitoolkit_job_arch: qwen_image_2
+aitoolkit_job_network_rank: 32
+aitoolkit_job_network_alpha: 32
+aitoolkit_job_train_steps: 2000
+aitoolkit_job_save_every: 250
+aitoolkit_job_learning_rate: 1.0e-4
+aitoolkit_job_resolution: 1024
+
+aitoolkit_training_timeout: 7200
+aitoolkit_training_poll: 30

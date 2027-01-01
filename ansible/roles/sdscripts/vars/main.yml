@@ -1,0 +1,5 @@
+---
+sdscripts_repo_url: https://github.com/kohya-ss/sd-scripts.git
+sdscripts_pytorch_wheel_url: https://download.pytorch.org/whl/cu128
+
+sdscripts_accelerate_config_dir: /root/.cache/huggingface/accelerate

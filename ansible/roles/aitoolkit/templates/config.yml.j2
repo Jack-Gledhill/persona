@@ -1,0 +1,46 @@
+---
+job: extension
+config:
+  name: "{{ aitoolkit_job_name }}"
+  process:
+    - type: sd_trainer
+      training_folder: "{{ aitoolkit_output_dir }}"
+      device: cuda:0
+      trigger_word: "{{ aitoolkit_job_trigger_word }}"
+      network:
+        type: lora
+        linear: {{ aitoolkit_job_network_rank | int }}
+        linear_alpha: {{ aitoolkit_job_network_alpha | int }}
+      save:
+        dtype: float16
+        save_every: {{ aitoolkit_job_save_every | int }}
+        max_step_saves_to_keep: 4
+        push_to_hub: false
+      datasets:
+        - folder_path: "{{ aitoolkit_dataset_dir }}"
+          caption_ext: txt
+          caption_dropout_rate: 0.05
+          shuffle_tokens: false
+          cache_latents_to_disk: true
+          resolution: [{{ aitoolkit_job_resolution | int }}]
+      train:
+        batch_size: 1
+        steps: {{ aitoolkit_job_train_steps | int }}
+        gradient_accumulation_steps: 1
+        train_unet: true
+        train_text_encoder: false
+        gradient_checkpointing: true
+        noise_scheduler: flowmatch
+        optimizer: adamw8bit
+        lr: {{ aitoolkit_job_learning_rate | float }}
+        dtype: bf16
+      model:
+        name_or_path: "{{ aitoolkit_job_model }}"
+        arch: "{{ aitoolkit_job_arch }}"
+        quantize: true
+        qtype: convrot8
+        quantize_te: true
+        qtype_te: convrot8
+        low_vram: false
+        model_kwargs:
+          rgba: false

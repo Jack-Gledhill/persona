@@ -1,0 +1,77 @@
+---
+- name: Upload training dataset
+  block:
+    - name: Find caption files
+      ansible.builtin.find:
+        paths: ../source
+        patterns: "*.txt"
+      delegate_to: localhost
+      register: caption_files
+
+    - name: Upload caption files
+      ansible.builtin.copy:
+        src: "{{ item.path }}"
+        dest: "{{ [sdscripts_dataset_dir, item.path | basename] | path_join }}"
+        mode: "u=rw,g=r,o=r"
+      loop: "{{ caption_files.files }}"
+
+    - name: Upload image files
+      ansible.builtin.copy:
+        src: "{{ [item.path | dirname, (item.path | basename) | splitext] | path_join }}.png"
+        dest: "{{ [sdscripts_dataset_dir, item.path | basename] | path_join }}"
+        mode: "u=rw,g=r,o=r"
+      loop: "{{ caption_files.files }}"
+
+- name: Configure training job
+  block:
+    - name: Download SDXL model
+      ansible.builtin.get_url:
+        url: "{{ sdscripts_model_url }}"
+        dest: "{{ [sdscripts_models_dir, sdscripts_model_filename] | path_join }}"
+        mode: "u=rw,g=r,o=r"
+
+    - name: Run LoRA training job
+      ansible.builtin.script:
+        chdir: "{{ remote_sd_scripts_dir }}"
+        executable: python3
+        argv:
+          - -m
+          - accelerate.commands.launch
+          - --num_cpu_threads_per_process=4
+          - "{{ [sdscripts_workspace_dir, 'sdxl_train_network.py'] | path_join }}"
+          - "--pretrained_model_name_or_path={{ [sdscripts_models_dir, sdscripts_model_filename] | path_join }}"
+          - "--train_data_dir={{ sdscripts_dataset_dir }}"
+          - "--output_dir={{ sdscripts_output_dir }}"
+          - "--logging_dir={{ sdscripts_log_dir }}"
+          - "--output_name={{ sdscripts_job_name }}"
+          - --save_model_as=safetensors
+          - "--resolution={{ sdscripts_job_resolution | int }},{{ sdscripts_job_resolution | int }}"
+          - --enable_bucket
+          - --cache_latents
+          - --cache_latents_to_disk
+          - --train_batch_size=1
+          - "--max_train_epochs={{ sdscripts_job_train_steps | int }}"
+          - "--save_every_n_epochs={{ sdscripts_job_save_every | int }}"
+          - --mixed_precision=bf16
+          - --save_precision=fp16
+          - --optimizer_type=AdamW8bit
+          - --lr_scheduler=cosine
+          - "--learning_rate={{ sdscripts_job_learning_rate }}"
+          - "--unet_lr={{ sdscripts_job_learning_rate }}"
+          - "--text_encoder_lr={{ sdscripts_job_text_encoder_lr }}"
+          - --network_module=networks.lora
+          - "--network_dim={{ sdscripts_job_network_rank | int }}"
+          - "--network_alpha={{ sdscripts_job_network_alpha | int }}"
+          - --caption_extension=.txt
+          - --max_token_length=225
+          - --gradient_checkpointing
+          - --sdpa
+      environment:
+        PYTORCH_CUDA_ALLOC_CONF: "expandable_segments:True"
+      async: "{{ sdscripts_training_timeout | int }}"
+      poll: "{{ sdscripts_training_poll | int }}"
+
+    - name: Download trained LoRA checkpoint
+      ansible.builtin.fetch:
+        src: "{{ [sdscripts_output_dir, sdscripts_job_name + '.safetensors'] | path_join }}"
+        dest: "../loras/{{ sdscripts_job_name }}.safetensors"
