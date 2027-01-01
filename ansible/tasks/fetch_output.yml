@@ -3,7 +3,7 @@
   block:
     - name: Find safetensor files
       ansible.builtin.find:
-        paths: "{{ output_dir }}"
+        paths: "{{ [aitoolkit_output_dir, aitoolkit_job_name] | path_join }}"
         patterns: "*.safetensors"
       register: safetensors
 
@@ -11,4 +11,5 @@
       ansible.builtin.fetch:
         src: "{{ item.path }}"
         dest: "loras/{{ item.path | basename }}"
+        flat: true
       loop: "{{ safetensors.files }}"

@@ -6,34 +6,36 @@
           {%- set out = [] -%}
           {%- for item in dataset -%}
             {%- set image_url = 'https://raw.githubusercontent.com/' ~ dataset_github_repository ~ '/refs/heads/main/' ~ dataset_github_source_dir ~ '/' ~ item.image ~ '.png' -%}
-            {%- set _ = out.append('<img src="' ~ image_url ~ '" width="64" height="64" /> | [' ~ item.image ~ '.png](' ~ image_url ~ ') | `' ~ item.captions ~ '`') -%}
+            {%- set _ = out.append('| <img src="' ~ image_url ~ '" width="64" height="64" /> | [' ~ item.image ~ '.png](' ~ image_url ~ ') | `' ~ item.captions | trim('\n') ~ '` |') -%}
           {%- endfor -%}
           {{ out }}
       run_once: true
 
     - name: Create markdown file with release description
       ansible.builtin.copy:
-        path: "loras/{{ job_name }}.md"
+        dest: "loras/{{ aitoolkit_job_name }}.md"
         content: |
-          **File name:** `{{ job_name }}.safetensors`
-          **Trigger word:** `{{ trigger_word }}`
-          **Model name:** [`{{ model_name }}`]({{ model_url }})
+          **File name:** `{{ aitoolkit_job_name }}.safetensors`
+          **Trigger word:** `{{ aitoolkit_trigger_word }}`
+          **Model name:** [`{{ aitoolkit_model_name }}`](https://huggingface.co/{{ aitoolkit_model_name }})
 
           ## Training Configuration
 
-          | Parameter       | Value               |
-          |-----------------|---------------------|
-          | `train_steps`   | {{ train_steps }}   |
-          | `resolution`    | {{ resolution }}    |
-          | `network_rank`  | {{ network_rank }}  |
-          | `network_alpha` | {{ network_alpha }} |
-          | `learning_rate` | {{ learning_rate }} |
+          | Parameter       | Value                         |
+          |-----------------|-------------------------------|
+          | `train_steps`   | {{ aitoolkit_train_steps }}   |
+          | `resolution`    | {{ aitoolkit_resolution }}    |
+          | `network_rank`  | {{ aitoolkit_network_rank }}  |
+          | `network_alpha` | {{ aitoolkit_network_alpha }} |
+          | `learning_rate` | {{ aitoolkit_learning_rate }} |
 
           ## Training Dataset
 
           | Image | Filename | Captions     |
           |-------|----------|--------------|
-          | {{ dataset_rows | join('\n') }} |
+          {% for row in dataset_rows %}
+          {{ row }}
+          {% endfor %}
         mode: "u=rw,g=,o="
       delegate_to: localhost
       run_once: true

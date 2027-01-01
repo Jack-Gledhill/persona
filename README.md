@@ -14,9 +14,9 @@ Here you'll find tools for exporting each emote into different formats & sizes, 
 ```
 Jack-Gledhill/persona
 ├── .github/          # Automated workflows running in this repository, and the tools they use
-├── ansible/          # Ansible Playbooks for training LoRAs for different models
+├── ansible/          # Ansible files for training LoRAs for different models
 ├── exports/          # Stores exports of the source files in various image formats and resolutions
-└── source/           # Full-resolution source files with captions for training LoRAs
+└── source/           # Full-resolution source files
 ```
 
 ---

@@ -1,0 +1,33 @@
+---
+- name: Train LoRA using AI Toolkit
+  hosts: all
+  vars_files:
+    - vars/dataset.yml
+    - vars/qwen-2.1-image.yml
+#    - vars/animagine-xl-4.0.yml
+#    - vars/illustrious-xl-2.0.yml
+  vars:
+    aitoolkit_job_name: jj_persona_v7
+    aitoolkit_trigger_word: jj_persona
+    aitoolkit_network_rank: 32
+    aitoolkit_network_alpha: 32
+    aitoolkit_train_steps: 1500
+    aitoolkit_save_every: 250
+    aitoolkit_learning_rate: 1.0e-4
+    aitoolkit_resolution: 1024
+
+  tasks:
+    - ansible.builtin.import_tasks: tasks/check_hardware.yml
+
+    - ansible.builtin.import_role:
+        name: aitoolkit
+        tasks_from: install
+
+    - ansible.builtin.import_tasks: tasks/upload_dataset.yml
+
+    - ansible.builtin.import_role:
+        name: aitoolkit
+        tasks_from: job
+
+    - ansible.builtin.import_tasks: tasks/fetch_output.yml
+    - ansible.builtin.import_tasks: tasks/github_release.yml

@@ -8,10 +8,9 @@
         mode: "u=rw,g=r,o=r"
 
     - name: Run training job
-      ansible.builtin.script:
-        executable: python3
+      ansible.builtin.command:
         chdir: "{{ aitoolkit_workspace_dir }}"
-        cmd: "run.py {{ aitoolkit_config_path }}"
+        cmd: "python3 run.py {{ aitoolkit_config_path }}"
       environment:
         PYTORCH_CUDA_ALLOC_CONF: "expandable_segments:True"
       async: "{{ aitoolkit_training_timeout | int }}"
